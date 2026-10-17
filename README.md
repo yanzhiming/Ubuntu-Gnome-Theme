@@ -1,10 +1,11 @@
 # Ubuntu Yaru 主题完整包（GTK + 图标 + 光标 + 跨版本 GNOME Shell）
 
 从 Ubuntu 26.04 LTS 提取的官方 **Yaru** 主题全套：应用主题（GTK3/GTK4）、图标主题、
-光标主题，以及针对**其他 GNOME 版本**分别收录的 6 套外壳（Shell）主题。
+光标主题，以及针对**其他 GNOME 版本**分别收录的 **10 套**外壳（Shell）主题，
+覆盖 GNOME 42 – 51。
 
 > 提取自 `yaru-theme-gtk`、`yaru-theme-icon` 26.04.5.1ubuntu，外壳主题另取自
-> Ubuntu 官方归档中各历史版本的 `yaru-theme-gnome-shell` 包。
+> Ubuntu 官方归档（含 old-releases）中各历史版本的 `yaru-theme-gnome-shell` 包。
 
 ---
 
@@ -22,7 +23,11 @@ ubuntu-gnome-theme/
 │       └── Yaru/cursors/          # ← 296 个光标就在这里
 └── gnome-shell/                   # 外壳主题（按 GNOME 大版本分支）
     ├── gnome-42/{Yaru,Yaru-dark}
+    ├── gnome-43/{Yaru,Yaru-dark}
+    ├── gnome-44/{Yaru,Yaru-dark}
+    ├── gnome-45/{Yaru,Yaru-dark}
     ├── gnome-46/{Yaru,Yaru-dark}
+    ├── gnome-47/{Yaru,Yaru-dark}
     ├── gnome-48/{Yaru,Yaru-dark}
     ├── gnome-49/{Yaru,Yaru-dark}
     ├── gnome-50/{Yaru,Yaru-dark}
@@ -31,7 +36,7 @@ ubuntu-gnome-theme/
 
 **关于光标**：Ubuntu 的 Yaru 光标并不单独成包，而是作为
 `/usr/share/icons/Yaru/cursors/` 存在于**图标主题内部**（296 个 Xcursor）。
-所以装上 `icons/Yaru` 就同时获得了图标和光标，主题名统一选 `Yaru` 即可。
+装上 `icons/Yaru` 就同时获得图标与光标，主题名统一选 `Yaru` 即可。
 
 ---
 
@@ -42,33 +47,38 @@ ubuntu-gnome-theme/
 | **GTK 应用主题** | GTK 3 ≥ 3.24、GTK 4 ≥ 4.6。用 `.gresource` 打包，路径无关，可跨发行版。 |
 | **图标主题** | freedesktop Icon Theme 规范，任何支持图标主题的桌面（GNOME/KDE/Xfce/Cinnamon/MATE）都能用。 |
 | **光标主题** | Xcursor 格式，X11 与 Wayland 通吃。 |
-| **外壳主题** | 与 GNOME Shell 大版本强绑定，见下表。 |
+| **外壳主题** | 与 GNOME Shell 大版本强绑定，见下表（42–51 全覆盖）。 |
 
 ### 外壳主题版本对照
 
 外壳主题的 CSS 依赖 gnome-shell 内部控件结构，每个大版本都会变，因此按版本分目录收录：
 
-| 你的 GNOME | 目录 | 典型发行版 |
+| GNOME | 目录 | 典型发行版 |
 |---|---|---|
-| 42 | `gnome-42` | Ubuntu 22.04 LTS、Debian 12、RHEL 9 |
-| 43 / 44 / 45 | ⚠️ 未收录 | Ubuntu 23.04 / 23.10（已 EOL） |
-| 46 | `gnome-46` | Ubuntu 24.04 LTS、Debian 13、Fedora 40 |
-| 47 | ⚠️ 未收录 | Ubuntu 24.10（已 EOL） |
-| 48 | `gnome-48` | Ubuntu 25.04、Fedora 42 |
+| 42 | `gnome-42` | Ubuntu 22.04 LTS、RHEL 9 |
+| 43 | `gnome-43` | Ubuntu 22.10、Debian 12 (Bookworm) |
+| 44 | `gnome-44` | Ubuntu 23.04、Fedora 38 |
+| 45 | `gnome-45` | Ubuntu 23.10、Fedora 39 |
+| 46 | `gnome-46` | Ubuntu 24.04 LTS、Fedora 40 |
+| 47 | `gnome-47` | Ubuntu 24.10、Fedora 41 |
+| 48 | `gnome-48` | Ubuntu 25.04、**Debian 13 (Trixie)**、Fedora 42 |
 | 49 | `gnome-49` | Ubuntu 25.10、Fedora 43 |
 | 50 | `gnome-50` | Ubuntu 26.04 LTS、Fedora 44 |
 | 51 | `gnome-51` | Ubuntu 26.10 |
 
-`install.sh` 会自动探测版本，选用**不高于**当前版本的最新一套（宁可选择器冗余，
-也不要缺失），非精确匹配时会明确告警。未收录的版本在 Ubuntu 归档中已无对应二进制包，
-可参考 <https://github.com/ubuntu/yaru> 自行编译。
+`install.sh` 会自动探测版本并优先选用**完全匹配**的一套；没有精确匹配时，
+退而选择**不高于**当前版本的最新一套（宁可选择器冗余，也不要缺失），并明确告警。
+
+GNOME 40 / 41 以及 3.3x 时代未收录（Ubuntu 21.04 及更早，对应包已不在主流归档中）。
 
 ---
 
 ## 安装
 
 ```bash
-cd ubuntu-gnome-theme
+# 从仓库获取
+git clone https://cnb.cool/yanzhiming/Ubuntu-Gnome-Theme.git
+cd Ubuntu-Gnome-Theme
 
 ./install.sh --list      # 查看包内有哪些 shell 版本
 ./install.sh --dry-run   # 预演，不落盘
@@ -136,7 +146,10 @@ gnome-extensions disable user-theme@gnome-shell-extensions.gcampax.github.com
 2. **外壳主题非精确匹配时可能有瑕疵**：面板高度、弹窗圆角、开关控件等可能错位。
 3. **图标主题的 `Inherits=Humanity,hicolor`**：`Humanity` 在多数发行版上不存在，
    会自动回退到 `hicolor`（所有系统都有），不影响使用；个别图标可能显示为通用图标。
-4. **未收录 HiDPI 变体**（原包的 `*-hdpi` / `*-xhdpi` 是 GTK3 整像素缩放时代的产物，
+4. **外壳主题只收录 `Yaru` / `Yaru-dark`**。上游在 GNOME ≤ 24.10 的包里还附带
+   强调色外壳变体（`Yaru-blue`、`Yaru-purple` 等），为控制仓库体积未收录；
+   应用主题与图标主题的 20 个配色变体则是完整的。
+5. **未收录 HiDPI 变体**（原包的 `*-hdpi` / `*-xhdpi` 是 GTK3 整像素缩放时代的产物，
    现代 GNOME 用分数缩放，已无必要）。
 
 ---
@@ -148,11 +161,17 @@ gnome-extensions disable user-theme@gnome-shell-extensions.gcampax.github.com
 | 应用主题 | `yaru-theme-gtk` | 26.04.5.1ubuntu |
 | 图标 + 光标 | `yaru-theme-icon` | 26.04.5.1ubuntu |
 | 外壳 (42) | `yaru-theme-gnome-shell` | 22.04.5 |
+| 外壳 (43) | `yaru-theme-gnome-shell` | 22.10.3 |
+| 外壳 (44) | `yaru-theme-gnome-shell` | 23.04.4-0ubuntu1 |
+| 外壳 (45) | `yaru-theme-gnome-shell` | 23.10.0-0ubuntu2 |
 | 外壳 (46) | `yaru-theme-gnome-shell` | 24.04.2-0ubuntu1 |
+| 外壳 (47) | `yaru-theme-gnome-shell` | 24.10.4-0ubuntu1 |
 | 外壳 (48) | `yaru-theme-gnome-shell` | 25.04.1-0ubuntu1 |
 | 外壳 (49) | `yaru-theme-gnome-shell` | 25.10.3-0ubuntu1 |
 | 外壳 (50) | `yaru-theme-gnome-shell` | 26.04.5.1ubuntu |
 | 外壳 (51) | `yaru-theme-gnome-shell` | 26.10.3ubuntu |
+
+归档来源：`archive.ubuntu.com` / `old-releases.ubuntu.com` 的 `pool/main/y/yaru-theme/`。
 
 上游项目：<https://github.com/ubuntu/yaru>
 许可证：CC-BY-SA-4.0（主题资源）/ GPL-3.0（构建脚本），详见上游。
