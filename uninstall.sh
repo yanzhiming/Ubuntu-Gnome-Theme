@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Siem <yan@zhiming.xyz>
 #
 # 卸载 install.sh 安装的 Yaru 主题（GTK + 图标 + 光标 + 外壳）
 #
@@ -15,7 +17,7 @@ for arg in "$@"; do
     case "$arg" in
         --system)  MODE="system" ;;
         --dry-run) DRY_RUN=1 ;;
-        -h|--help) sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) awk 'NR>1 && /^#/ { if ($0 ~ /^# (SPDX-|Copyright )/) next; sub(/^# ?/,""); print; next } NR>1 {exit}' "${BASH_SOURCE[0]}"; exit 0 ;;
         *) echo "未知参数: $arg" >&2; exit 1 ;;
     esac
 done

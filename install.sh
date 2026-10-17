@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Siem <yan@zhiming.xyz>
 #
 # Ubuntu Yaru 主题包安装器（GTK + 图标 + 光标 + 跨版本 GNOME Shell）
 #
@@ -35,7 +37,7 @@ for arg in "$@"; do
             done
             exit 0
             ;;
-        -h|--help) sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) awk 'NR>1 && /^#/ { if ($0 ~ /^# (SPDX-|Copyright )/) next; sub(/^# ?/,""); print; next } NR>1 {exit}' "${BASH_SOURCE[0]}"; exit 0 ;;
         *) echo "未知参数: $arg" >&2; exit 1 ;;
     esac
 done

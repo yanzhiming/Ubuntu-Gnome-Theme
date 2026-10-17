@@ -16,6 +16,11 @@ ubuntu-gnome-theme/
 ├── install.sh                     # 版本自适应安装脚本
 ├── uninstall.sh                   # 卸载脚本
 ├── README.md
+├── NOTICE.md                      # 上游归属与逐目录许可证说明
+├── LICENSE                        # GPL-3.0 全文
+├── LICENSES/
+│   ├── CC-BY-SA-4.0.txt           # icons/ 使用
+│   └── LGPL-2.1.txt               # 外壳主题中 _common.scss 部分
 ├── gtk/                           # 应用主题（GTK3/GTK4）
 │   └── Yaru/  Yaru-dark/  Yaru-blue/ … （20 个配色变体）
 ├── icons/                         # 图标主题（内含光标）
@@ -173,5 +178,21 @@ gnome-extensions disable user-theme@gnome-shell-extensions.gcampax.github.com
 
 归档来源：`archive.ubuntu.com` / `old-releases.ubuntu.com` 的 `pool/main/y/yaru-theme/`。
 
+---
+
+## 许可证
+
+本仓库内容为**混合许可**，归属与逐目录对应关系见 [NOTICE.md](NOTICE.md)：
+
+| 路径 | 许可证 |
+|---|---|
+| `gtk/`、`gnome-shell/`、`install.sh`、`uninstall.sh` | GPL-3.0-or-later － [LICENSE](LICENSE) |
+| `icons/`（含 `cursors/`，即图标与光标） | **CC-BY-SA-4.0** － [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt) |
+| 外壳主题中源自 `gnome-shell-sass/_common.scss` 的部分 | LGPL-2.1 － [LICENSES/LGPL-2.1.txt](LICENSES/LGPL-2.1.txt) |
+
+主题资源的著作权归上游 Yaru 项目（Canonical Ltd.、Red Hat, Inc.、Intel Corporation、
+Sam Hewitt 等）所有，本仓库仅做提取整理、跨版本适配与安装脚本。
 上游项目：<https://github.com/ubuntu/yaru>
-许可证：CC-BY-SA-4.0（主题资源）/ GPL-3.0（构建脚本），详见上游。
+
+> 仅在本机使用不承担额外义务；**再分发**时请遵守对应许可证，
+> 尤其是图标/光标的 CC-BY-SA-4.0 要求署名与相同方式共享。
